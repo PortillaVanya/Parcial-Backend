@@ -23,6 +23,7 @@ import { Rol } from '../common/enums/rol.enum';
 import { RolesGuard } from '../common/guards/roles.guard';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
+import { UpdateStockDto } from './dto/update-stock.dto';
 import { ProductosService } from './productos.service';
 
 @ApiTags('Productos')
@@ -88,6 +89,25 @@ export class ProductosController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.productosService.update(id, updateProductoDto, user);
+  }
+
+  @Patch(':id/stock')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Actualizar solo el stock de un producto (Propietario o ADMIN)',
+  })
+  @ApiResponse({ status: 200, description: 'Stock actualizado' })
+  @ApiResponse({ status: 400, description: 'Stock inválido' })
+  @ApiResponse({ status: 401, description: 'No autenticado' })
+  @ApiResponse({ status: 403, description: 'Sin permisos para modificar' })
+  @ApiResponse({ status: 404, description: 'Producto no encontrado' })
+  updateStock(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateStockDto: UpdateStockDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.productosService.updateStock(id, updateStockDto, user);
   }
 
   @Delete(':id')
