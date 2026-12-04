@@ -1,4 +1,4 @@
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -21,9 +21,24 @@ function validateEnv(): void {
   );
 
   if (missing.length > 0) {
+    console.error('');
+
+    console.error('========================================================');
+
+    console.error('  ERROR DE DESPLIEGUE: variables de entorno faltantes');
+
+    console.error('========================================================');
+
+    console.error('Define las siguientes variables en Railway:');
+    missing.forEach((key) => {
+      console.error(`  - ${key}`);
+    });
+
+    console.error('========================================================');
+
+    console.error('');
     throw new Error(
-      `Faltan variables de entorno obligatorias: ${missing.join(', ')}. ` +
-        'Definelas en el panel de variables del proveedor (Railway) antes de desplegar.',
+      `Faltan variables de entorno obligatorias: ${missing.join(', ')}`,
     );
   }
 }
