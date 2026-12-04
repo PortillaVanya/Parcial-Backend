@@ -133,6 +133,7 @@ http://localhost:3000/api/docs
 | **Categorías** | `DELETE` | `/api/categorias/:id` | Eliminar categoría | JWT + `ADMIN` |
 | **Productos** | `GET` | `/api/productos` | Listar todos los productos | Público |
 | **Productos** | `GET` | `/api/productos/:id` | Obtener producto por ID | Público |
+| **Productos** | `GET` | `/api/productos/mis-productos` | Listar los productos del usuario autenticado | JWT + `USER`/`ADMIN` |
 | **Productos** | `POST` | `/api/productos` | Crear producto | JWT |
 | **Productos** | `PATCH` | `/api/productos/:id` | Actualizar producto | JWT (Propietario o `ADMIN`) |
 | **Productos** | `DELETE` | `/api/productos/:id` | Eliminar producto | JWT (Propietario o `ADMIN`) |

@@ -18,6 +18,9 @@ import {
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../common/decorators/current-user.decorator';
+import { Roles } from '../common/decorators/roles.decorator';
+import { Rol } from '../common/enums/rol.enum';
+import { RolesGuard } from '../common/guards/roles.guard';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
 import { ProductosService } from './productos.service';
@@ -45,6 +48,21 @@ export class ProductosController {
   @ApiResponse({ status: 200, description: 'Lista de productos' })
   findAll() {
     return this.productosService.findAll();
+  }
+
+  @Get('mis-productos')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Rol.USER, Rol.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Listar los productos del usuario autenticado' })
+  @ApiResponse({
+    status: 200,
+    description: 'Lista de productos creados por el usuario autenticado',
+  })
+  @ApiResponse({ status: 401, description: 'No autenticado' })
+  @ApiResponse({ status: 403, description: 'Sin permisos' })
+  findMisProductos(@CurrentUser() user: AuthenticatedUser) {
+    return this.productosService.findByUsuario(user.id);
   }
 
   @Get(':id')

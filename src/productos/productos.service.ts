@@ -46,6 +46,14 @@ export class ProductosService {
     });
   }
 
+  async findByUsuario(usuarioId: number): Promise<Producto[]> {
+    return this.productoRepository.find({
+      where: { usuario: { id: usuarioId } },
+      relations: { categoria: true, usuario: true },
+      order: { id: 'ASC' },
+    });
+  }
+
   async findOne(id: number): Promise<Producto> {
     const producto = await this.productoRepository.findOne({
       where: { id },
